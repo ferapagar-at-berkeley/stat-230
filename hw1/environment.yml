@@ -1,0 +1,11 @@
+name: stat230
+channels:
+  - defaults
+dependencies:
+  - python
+  - pip:
+    - numpy
+    - pandas
+    - matplotlib
+    - statsmodels
+    - jupyter
