@@ -1,0 +1,55 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\title{Week 11 Notes: Stat 230A}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Lecture 1: Transformations and Interactions}
+
+\subsection{Transforming X and Y}
+\begin{itemize}
+    \item \textbf{Polynomial Regression}: $Y_i = \beta_0 + \beta_1 x_i + \dots + \beta_p x_i^p + \epsilon_i$.
+    \item \textbf{Box-Cox Transformation}: $Y^{(\lambda)} = \frac{Y^\lambda - 1}{\lambda}$.
+\end{itemize}
+
+\subsection{Interactions}
+\begin{itemize}
+    \item \textbf{Model}: $Y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \beta_{12} (x_{i1} \cdot x_{i2}) + \epsilon_i$.
+\end{itemize}
+
+\section{Lecture 2: Interactions in Linear Models and Non-linear Models}
+
+\subsection{Interactions}
+\begin{itemize}
+    \item \textbf{Heterogeneous Treatment Effects}: $\text{Effect} = \hat{\beta}_z + \hat{\beta}_{xz} x_i$.
+    \item \textbf{Average Partial Effect (APE)}: $APE = \hat{\beta}_z + \hat{\beta}_{xz} \bar{X}$.
+\end{itemize}
+
+\subsection{Non-linear Models}
+\begin{itemize}
+    \item \textbf{Link Functions}: $P(Y_i=1 | x_i) = G(x_i' \beta)$. Probit (Normal CDF) and Logit (Logistic CDF).
+\end{itemize}
+
+\section{Lecture 3: Weighted Least Squares (WLS)}
+
+\subsection{Generalized Gauss-Markov Model (GLS)}
+\begin{itemize}
+    \item \textbf{Model}: $Y = X\beta + \epsilon$, with $\epsilon \sim [\vec{0}, \sigma^2 \Sigma]$.
+\end{itemize}
+
+\subsection{WLS Estimator}
+\begin{itemize}
+    \item \textbf{WLS Estimator}: $\hat{\beta}_{WLS} = (X^T W X)^{-1} X^T W Y$.
+    \item \textbf{Objective Function}: Minimizes $\sum_{i=1}^n w_i (y_i - x_i^T \beta)^2$.
+\end{itemize}
+
+\subsection{Inference}
+\begin{itemize}
+    \item \textbf{Sandwich Estimator}: $\hat{V}_{WLS} = \frac{1}{n} (B_n^{WLS})^{-1} (\hat{M}_n^{WLS}) (B_n^{WLS})^{-1}$.
+\end{itemize}
+
+\end{document}

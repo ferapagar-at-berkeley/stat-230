@@ -1,0 +1,70 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\title{Week 7 Notes: Stat 230A}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Lecture 1: Leverage}
+
+\subsection{The Hat Matrix ($H$) and Leverage Score ($h_{ii}$)}
+\begin{itemize}
+    \item \textbf{Leverage Score:} $h_{ii} = x_i^T (X^T X)^{-1} x_i$.
+\end{itemize}
+
+\subsection{Properties of Leverage Scores}
+\begin{itemize}
+    \item \textbf{Sum of Leverage:} $\sum_{i=1}^n h_{ii} = p$.
+    \item \textbf{Average Leverage:} $p/n$.
+\end{itemize}
+
+\subsection{Geometric Interpretation and Distance}
+\begin{itemize}
+    \item \textbf{Mahalanobis Distance:} $h_{ii} = \frac{1}{n} + \frac{D_i^2}{n-1}$.
+\end{itemize}
+
+\subsection{Influence on Coefficients}
+\begin{itemize}
+    \item \textbf{Formula:} $\hat{\beta} - \hat{\beta}_{(-i)} = \frac{1}{1-h_{ii}} (X^T X)^{-1} x_i e_i$.
+\end{itemize}
+
+\section{Lecture 2: Leave-One-Out (LOO) Diagnostics}
+
+\subsection{The LOO Formula for $\hat{\beta}$}
+\begin{itemize}
+    \item \textbf{Theorem:} $\hat{\beta}_{[-i]} = \hat{\beta} - \frac{1}{1-h_{ii}} (X^T X)^{-1} x_i \hat{\epsilon}_i$.
+\end{itemize}
+
+\subsection{Predicted Residuals (LOO Residuals)}
+\begin{itemize}
+    \item \textbf{Theorem:} $\hat{\epsilon}_{(-i)} = \frac{\hat{\epsilon}_i}{1-h_{ii}}$.
+\end{itemize}
+
+\subsection{Applications}
+\begin{itemize}
+    \item \textbf{Recursive Least Squares:} $\hat{\beta}_{n+1} = \hat{\beta}_n + \frac{1}{1 + x_{n+1}^T (X_n^T X_n)^{-1} x_{n+1}} (X_n^T X_n)^{-1} x_{n+1} (Y_{n+1} - x_{n+1}^T \hat{\beta}_n)$.
+    \item \textbf{PRESS Statistic:} $PRESS = \sum_{i=1}^n \left( \frac{\hat{\epsilon}_i}{1-h_{ii}} \right)^2$.
+    \item \textbf{Cook's Distance:} $D_i = \frac{r_i^2}{p} \left( \frac{h_{ii}}{1-h_{ii}} \right)$.
+\end{itemize}
+
+\section{Lecture 3: Gauss Updating and Influence Measures}
+
+\subsection{Gauss Updating Algorithm}
+\begin{itemize}
+    \item \textbf{Key Formula:} $V_{(n+1)} = V_{(n)} - \left( \frac{1}{1 + x_{n+1}^T V_{(n)} x_{n+1}} \right) V_{(n)} x_{n+1} x_{n+1}^T V_{(n)}$.
+\end{itemize}
+
+\subsection{Outlier Detection}
+\begin{itemize}
+    \item \textbf{Studentized Residuals:} $studr_i = \frac{\hat{\epsilon}_i}{\hat{\sigma}_{(-i)} \sqrt{1 - h_{ii}}} \sim t_{n-p-1}$.
+\end{itemize}
+
+\subsection{Influence Measures}
+\begin{itemize}
+    \item \textbf{Cook's Distance:} $D_i = \frac{(\hat{\beta}_{(-i)} - \hat{\beta})^T (X^T X) (\hat{\beta}_{(-i)} - \hat{\beta})}{p \hat{\sigma}^2}$.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,64 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\title{Week 4 Notes: Stat 230A}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Lecture 1: General Vector Hypothesis and Prediction}
+
+\subsection{General Vector Hypothesis}
+\begin{itemize}
+    \item \textbf{Definition}: Testing $H_0: C\beta = \vec{a}$, where $C \in \mathbb{R}^{l \times p}$.
+    \item \textbf{Test Statistic (F)}: $F = \frac{(C\hat{\beta} - \vec{a})^T [C(X^TX)^{-1}C^T]^{-1} (C\hat{\beta} - \vec{a})}{l \hat{\sigma}^2} \sim F_{l, n-p}$.
+\end{itemize}
+
+\subsection{Prediction in the NLM}
+\begin{itemize}
+    \item \textbf{Prediction Intervals (PI) vs. Confidence Intervals (CI)}: PI accounts for both uncertainty in $\hat{\beta}$ and variance of $\epsilon_{n+1}$.
+    \item \textbf{Standard Error for Prediction}: $\hat{pe}_{n+1} = \hat{\sigma} \sqrt{1 + x_{n+1}^T (X^T X)^{-1} x_{n+1}}$.
+    \item \textbf{PI Formula}: $x_{n+1}^T \hat{\beta} \pm t_{n-p, 1-\alpha/2} \cdot \hat{pe}_{n+1}$.
+\end{itemize}
+
+\section{Lecture 2: Heteroskedastic Linear Model (HLM)}
+
+\subsection{Heteroskedastic Linear Model}
+\begin{itemize}
+    \item \textbf{Model}: $Y_i = x_i^T \beta + \epsilon_i$, $E(\epsilon_i) = 0$, $Var(\epsilon_i) = \sigma_i^2$.
+\end{itemize}
+
+\subsection{Derivation of the Sandwich Variance}
+\begin{itemize}
+    \item $\hat{\beta} - \beta = B_n^{-1} \xi_n$.
+    \item \textbf{Sandwich Variance Formula}: $Cov(\hat{\beta}) = \frac{1}{n} B_n^{-1} M_n B_n^{-1}$.
+\end{itemize}
+
+\subsection{Robust Estimation}
+\begin{itemize}
+    \item \textbf{Robust Covariance Estimator}: $\widehat{Cov}(\hat{\beta}) = \frac{1}{n} B_n^{-1} \hat{M}_n B_n^{-1}$, where $\hat{M}_n = \frac{1}{n} \sum_{i=1}^n \hat{\epsilon}_i^2 x_i x_i^T$.
+\end{itemize}
+
+\section{Lecture 3: HLM and Asymptotic Inference}
+
+\subsection{HLM Basics and Asymptotic Distribution}
+\begin{itemize}
+    \item \textbf{Exact Covariance}: $Cov(\hat{\beta}) = (X^T X)^{-1} (X^T \Omega X) (X^T X)^{-1}$.
+    \item \textbf{Asymptotic Normality}: $\hat{\beta} \sim N\left(\beta, \frac{1}{n} B_n^{-1} M_n B_n^{-1}\right)$.
+\end{itemize}
+
+\subsection{Practical Inference}
+\begin{itemize}
+    \item \textbf{Confidence Intervals}: $c^T \hat{\beta} \pm z_{1-\alpha/2} \cdot \sqrt{c^T \widehat{Cov}(\hat{\beta}) c}$.
+\end{itemize}
+
+\subsection{Small Sample Adjustments}
+\begin{itemize}
+    \item \textbf{HC0}: $\hat{\epsilon}_i^2$.
+    \item \textbf{HC1}: $\frac{n}{n-p} \hat{\epsilon}_i^2$.
+    \item \textbf{HC2}: $\frac{\hat{\epsilon}_i^2}{1-h_{ii}}$.
+\end{itemize}
+
+\end{document}

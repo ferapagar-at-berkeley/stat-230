@@ -1,0 +1,81 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\title{Week 3 Notes: Stat 230A}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Lecture 1: Geometric and Statistical Properties of OLS}
+
+\subsection{Geometric Interpretation of OLS}
+\begin{itemize}
+    \item \textbf{The Model:} $\vec{Y} = X\hat{\beta} + \hat{\varepsilon}$
+    \item \textbf{The Concept:} Fitted values $X\hat{\beta}$ represent the orthogonal projection of $\vec{Y}$ into $C(X)$.
+    \item \textbf{The Hat Matrix ($H$):} $H = X(X^T X)^{-1} X^T$. $H$ is symmetric and idempotent.
+    \item \textbf{Residuals:} $\hat{\varepsilon} = (I-H)Y$.
+\end{itemize}
+
+\subsection{Key Remarks and Special Cases}
+\begin{itemize}
+    \item \textbf{Decomposition:} $\vec{Y} = \hat{Y} + \hat{\varepsilon}$.
+    \item \textbf{Intercept Term:} If $X$ contains a column of 1s, $\sum \hat{\varepsilon}_i = 0$.
+    \item \textbf{Non-Full Rank $X$:} Infinitely many choices for $\hat{\beta}$, but $\hat{Y}$ is unique.
+\end{itemize}
+
+\subsection{The Gauss-Markov Probability Model}
+\begin{itemize}
+    \item $E[\vec{\varepsilon} | X] = 0$
+    \item $Cov(\vec{\varepsilon} | X) = \sigma^2 I_n$
+\end{itemize}
+
+\subsection{Properties of Estimators}
+\begin{itemize}
+    \item \textbf{Parameter Estimator:} $E(\hat{\beta} | X) = \beta$, $Cov(\hat{\beta} | X) = \sigma^2 (X^T X)^{-1}$.
+    \item \textbf{Fitted Values:} $E(\hat{Y} | X) = X\beta$, $Cov(\hat{Y} | X) = \sigma^2 H$.
+    \item \textbf{Residuals:} $E(\hat{\varepsilon} | X) = 0$, $Cov(\hat{\varepsilon} | X) = \sigma^2 (I-H)$.
+    \item \textbf{Correlation:} $\hat{Y}$ and $\hat{\varepsilon}$ are uncorrelated.
+\end{itemize}
+
+\subsection{Estimating the Error Variance}
+\begin{itemize}
+    \item $\hat{\sigma}^2 = \frac{\sum \hat{\varepsilon}_i^2}{n-p}$
+\end{itemize}
+
+\section{Lecture 2: Gauss-Markov Theorem and Normal Linear Model}
+
+\subsection{The Gauss-Markov Theorem}
+\begin{itemize}
+    \item $\hat{\beta}$ is the \textbf{Best Linear Unbiased Estimator (BLUE)}.
+\end{itemize}
+
+\subsection{Normal Linear Model (NLM)}
+\begin{itemize}
+    \item \textbf{Assumption}: $\vec{Y} \sim N_n(X\beta, \sigma^2 I_n)$.
+    \item \textbf{Estimator Distribution}: $\hat{\beta} \sim N_p(\beta, \sigma^2 (X^T X)^{-1})$.
+    \item \textbf{Residual Distribution}: $\hat{\epsilon} \sim N_n(0, \sigma^2 (I - H))$.
+    \item \textbf{Variance Estimator}: $\frac{(n-p)\hat{\sigma}^2}{\sigma^2} \sim \chi^2_{n-p}$.
+\end{itemize}
+
+\section{Lecture 3: Inference in the Normal Linear Model}
+
+\subsection{Distribution of the Variance Estimator}
+\begin{itemize}
+    \item $\frac{\hat{\sigma}^2}{\sigma^2} \sim \frac{\chi^2_{n-p}}{n-p}$
+\end{itemize}
+
+\subsection{Inference for General Scalar Parameters}
+\begin{itemize}
+    \item \textbf{The T-Statistic}: $\frac{c^T \hat{\beta} - c^T \beta}{\sqrt{\hat{\sigma}^2 c^T (X^T X)^{-1} c}} \sim t_{n-p}$
+    \item \textbf{Confidence Interval}: $c^T \hat{\beta} \pm t_{n-p}^{1-\alpha/2} \cdot SE(c^T \hat{\beta})$
+\end{itemize}
+
+\subsection{Inference for General Vector Hypotheses}
+\begin{itemize}
+    \item \textbf{Hypothesis}: $H_0: C\beta = \vec{a}$.
+    \item \textbf{The F-Statistic}: $F = \frac{(C\hat{\beta} - \vec{a})^T [C(X^T X)^{-1} C^T]^{-1} (C\hat{\beta} - \vec{a})}{l \hat{\sigma}^2} \sim F_{l, n-p}$
+\end{itemize}
+
+\end{document}

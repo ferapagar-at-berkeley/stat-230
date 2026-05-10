@@ -1,0 +1,54 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\title{Week 9 Notes: Stat 230A}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Lecture 1: Overfitting and Model Selection}
+
+\subsection{The Problem of Overfitting}
+\begin{itemize}
+    \item \textbf{Freedman's Paradox}: $E(R^2) = \frac{p-1}{n-1}$.
+\end{itemize}
+
+\subsection{Variance Inflation Factor (VIF)}
+\begin{itemize}
+    \item \textbf{VIF Formula}: $\text{VIF}_j = \frac{1}{1 - R_j^2}$.
+\end{itemize}
+
+\subsection{Model Selection Criteria}
+\begin{itemize}
+    \item \textbf{AIC}: $AIC = n \log\left(\frac{RSS}{n}\right) + 2p$.
+    \item \textbf{BIC}: $BIC = n \log\left(\frac{RSS}{n}\right) + p \log(n)$.
+\end{itemize}
+
+\section{Lecture 2: Model Selection and Ridge Regression}
+
+\subsection{Ridge Regression}
+\begin{itemize}
+    \item \textbf{Estimator}: $\hat{\beta}_{Ridge} = (X^T X + \lambda I_p)^{-1} X^T Y$.
+\end{itemize}
+
+\section{Lecture 3: SVD and Ridge Regression}
+
+\subsection{SVD Representation}
+\begin{itemize}
+    \item \textbf{Estimator via SVD}: $\hat{\beta}_{ridge}^{(\lambda)} = V \text{diag}\left(\frac{d_j}{d_j^2 + \lambda}\right) U^T Y$.
+\end{itemize}
+
+\subsection{Statistical Properties}
+\begin{itemize}
+    \item \textbf{Expectation (Bias)}: $E[\hat{\beta}_{ridge}^{(\lambda)}] = V \text{diag}\left(\frac{d_j^2}{d_j^2 + \lambda}\right) V^T \beta$.
+    \item \textbf{Covariance}: $\text{Cov}(\hat{\beta}_{ridge}^{(\lambda)}) = \sigma^2 V \text{diag}\left(\frac{d_j^2}{(d_j^2 + \lambda)^2}\right) V^T$.
+\end{itemize}
+
+\subsection{MSE Theorem}
+\begin{itemize}
+    \item \textbf{MSE}: $MSE(\lambda) = \sum_{j=1}^p \frac{\lambda^2 \gamma_j^2}{(d_j^2 + \lambda)^2} + \sum_{j=1}^p \frac{\sigma^2 d_j^2}{(d_j^2 + \lambda)^2}$.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,48 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\title{Week 10 Notes: Stat 230A}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Lecture 1: PCA, PCR, and LASSO Fundamentals}
+
+\subsection{PCA and SVD Connection}
+\begin{itemize}
+    \item \textbf{Decomposition}: $X^T X = V D^2 V^T$.
+\end{itemize}
+
+\subsection{LASSO}
+\begin{itemize}
+    \item \textbf{Objective}: $\min_{b \in \mathbb{R}^p} \left[ RSS(b) + \lambda \sum_{j=1}^p |b_j| \right]$.
+\end{itemize}
+
+\section{Lecture 2: Fitting LASSO and Elastic Net}
+
+\subsection{Soft-thresholding Lemma}
+\begin{itemize}
+    \item \textbf{Function}: $S(b_0, \lambda) = b_0 - \lambda$ if $b_0 \ge \lambda$, $0$ if $b_0 \in (-\lambda, \lambda)$, and $b_0 + \lambda$ if $b_0 \le -\lambda$.
+\end{itemize}
+
+\subsection{Elastic Net}
+\begin{itemize}
+    \item \textbf{Objective}: $RSS + \lambda \sum_{j=1}^p \left( \alpha b_j^2 + (1-\alpha) |b_j| \right)$.
+\end{itemize}
+
+\section{Lecture 3: Transformations in Linear Models}
+
+\subsection{Logarithmic Transformations}
+\begin{itemize}
+    \item \textbf{Log-Level Model}: $\log(Y) = \beta_0 + \beta_1 x + \epsilon$. (multiplicative factor of $\exp(\beta_1)$).
+    \item \textbf{Log-Log Model}: $\log(Y) = \beta_0 + \beta_1 \log(x) + \epsilon$. (Elasticity).
+\end{itemize}
+
+\subsection{Box-Cox Transformation}
+\begin{itemize}
+    \item \textbf{Formula}: $Y^{(\lambda)} = \frac{Y^\lambda - 1}{\lambda}$ for $\lambda \neq 0$, and $\log Y$ for $\lambda = 0$.
+\end{itemize}
+
+\end{document}

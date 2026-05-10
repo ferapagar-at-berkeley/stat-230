@@ -1,0 +1,135 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+
+\begin{document}
+
+\section{Week 14 Notes: Advanced GLMs and Clustered Data}
+
+\subsection{GLMs and Poisson/Negative Binomial Regression}
+
+\subsubsection{Recap of GLMs}
+\begin{itemize}
+    \item \textbf{Motivation}: Standard linear models ($Y_i = x_i^T \beta + \epsilon_i$) are unsuitable when the response variable $Y_i$ is restricted to a specific range (e.g., binary outcomes or non-negative counts).
+    \item \textbf{General Structure}: $Y_i$ follows a distribution with parameter $\theta_i = g^{-1}(x_i^T \beta)$, where $g$ is the link function.
+    \item \textbf{Logistic Regression}: Used for binary outcomes where $Y_i \sim \text{Bern}(\pi_i)$ and $\pi_i = \frac{\exp(x_i^T \beta)}{1 + \exp(x_i^T \beta)}$.
+    \item \textbf{Multinomial Logistic Regression}: Extends logistic regression to $K$ categories.
+\end{itemize}
+
+\subsubsection{Poisson Regression}
+\begin{itemize}
+    \item \textbf{Model}: $Y_i \sim \text{Poisson}(\lambda_i)$, with the link function $\lambda_i = \exp(x_i^T \beta)$.
+    \item \textbf{Estimation}: Parameters $\beta$ are estimated using Maximum Likelihood. The score function is $\sum_{i=1}^n x_i(y_i - e^{x_i^T \beta}) = 0$.
+    \item \textbf{Newton's Method}: An iterative algorithm is used for estimation: $\hat{\beta}^{\text{new}} = \hat{\beta}^{\text{old}} - (X^T W^{\text{old}} X)^{-1} X^T (Y - \Lambda^{\text{old}})$, where $W$ is a weight matrix $\text{diag}(\lambda_i)$.
+    \item \textbf{Inference}: Asymptotically, $\hat{\beta} \sim N(\beta, (X^T \hat{W} X)^{-1})$, allowing for the construction of confidence intervals and hypothesis tests.
+\end{itemize}
+
+\subsubsection{Negative Binomial Regression}
+\begin{itemize}
+    \item \textbf{Problem (Overdispersion)}: Poisson regression assumes equidispersion ($E(Y) = Var(Y)$). In practice, count data often exhibits overdispersion ($Var(Y) > E(Y)$).
+    \item \textbf{Model}: $Y_i \sim NB(\mu_i, \theta)$, where $\mu_i = \exp(x_i^T \beta)$.
+    \item \textbf{Properties}: 
+    \begin{itemize}
+        \item $E(Y_i) = \mu_i$
+        \item $Var(Y_i) = \mu_i + \frac{\mu_i^2}{\theta}$
+        \item As $\theta \to \infty$, the distribution converges to Poisson.
+    \end{itemize}
+    \item \textbf{Derivation}: Derived as a Poisson-Gamma mixture where $Y|\lambda \sim \text{Poisson}(\lambda)$ and $\lambda \sim \text{Gamma}(\theta, \theta/\mu)$.
+    \item \textbf{Fisher Information}: A key result is that the Fisher Information matrix $I(\beta, \theta)$ is block diagonal because the expected cross-partial derivative $E\left[\frac{\partial^2 \log L}{\partial \beta \partial \theta}\right] = 0$.
+    \item \textbf{Implications}: This independence between $\hat{\beta}$ and $\hat{\theta}$ simplifies numerical estimation and ensures that inference for the regression coefficients $\beta$ is robust to the estimation of the dispersion parameter $\theta$.
+\end{itemize}
+
+\subsection{Zero-Inflated Models for Count Data}
+These models are used when standard Poisson or Negative Binomial (NB) distributions fail to account for an "excess" of zeros in the data.
+
+\subsubsection{Zero-Inflated Poisson (ZIP) Model}
+The response variable $Y_i$ is modeled as a mixture:
+$$Y_i \sim \begin{cases} 0 & \text{with probability } p_i \\ \text{Poisson}(\lambda_i) & \text{with probability } 1-p_i \end{cases}$$
+Where the Poisson mean is $\lambda_i = \exp(x_i^T \beta)$.
+
+\subsubsection{Zero-Inflated Negative Binomial (ZINB) Model}
+Similar to ZIP, but using a Negative Binomial distribution for the non-zero state to handle overdispersion:
+$$Y_i \sim \begin{cases} 0 & \text{with probability } p_i \\ NB(\mu_i, \theta) & \text{with probability } 1-p_i \end{cases}$$
+Where $\mu_i = \exp(x_i^T \beta)$.
+
+\subsubsection{Link Function for the Zero State ($p_i$)}
+A logistic regression (logit link) is typically used to model the probability of being in the "always zero" state:
+$$p_i = \frac{\exp(x_i^T \gamma)}{1 + \exp(x_i^T \gamma)}$$
+\begin{itemize}
+    \item $\gamma$: Describes the tendency of $Y_i$ to be zero.
+    \item $\beta$: Describes the behavior of the counts when they are not automatically zero.
+\end{itemize}
+
+\subsubsection{Implementation in R}
+The \texttt{pscl} package provides the \texttt{zeroinfl()} function:
+\texttt{zeroinfl(y \sim x, dist = "poisson")} or \texttt{dist = "negbin"}.
+
+\subsection{Correlated and Clustered Data}
+
+\subsubsection{Clustered Data Structure}
+\begin{itemize}
+    \item $m$ independent clusters, each with $n_i$ observations. Total observations $n = \sum_{i=1}^m n_i$.
+    \item \textbf{Independence Assumption}: $Y_{is} \perp Y_{jt} \mid x$ if the cluster indices $s \neq t$.
+    \item \textbf{Dependence Assumption}: Observations within the same cluster ($Y_{is}$ and $Y_{js}$) are generally dependent.
+\end{itemize}
+
+\subsubsection{Linear Model for Clustered Data}
+$$y_{it} = x_{it}^T \beta + \epsilon_{it}$$
+Where $E(\epsilon_{it} \mid x_{it}) = 0$.
+\begin{itemize}
+    \item \textbf{Key Finding}: Even with dependence, the OLS estimator $\hat{\beta}_{OLS} = (x^T x)^{-1} x^T y$ remains \textbf{unbiased} for $\beta$, provided the conditional mean is correctly specified.
+\end{itemize}
+
+\subsubsection{Covariance Structure}
+The covariance matrix of the errors $Cov(\vec{\epsilon} \mid x)$ is \textbf{block diagonal}:
+$$Cov(\vec{\epsilon} \mid x) = \begin{pmatrix} \Sigma_1 & 0 & \dots & 0 \\ 0 & \Sigma_2 & \dots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \dots & \Sigma_m \end{pmatrix}$$
+Where each $\Sigma_j \in \mathbb{R}^{n_j \times n_j}$ is an unknown positive definite matrix representing within-cluster covariance.
+
+\subsection{Inference for Clustered Data}
+
+\subsubsection{Recap: Inference for HLM and OLS}
+\begin{itemize}
+    \item \textbf{Problem}: Standard OLS assumes i.i.d. errors. In clustered data, this assumption fails.
+    \item \textbf{Consistency}: $\hat{\beta} \xrightarrow{p} \beta$ as long as the predictors are not correlated with the error term, but standard errors will be incorrect if clustering is ignored.
+    \item \textbf{Strategy}: Use the "Sandwich" estimator (Huber-White) to provide robust standard errors.
+\end{itemize}
+
+\subsubsection{Inference for Clustered OLS}
+\begin{itemize}
+    \item \textbf{Notation}: Let $X^{(i)} \in \mathbb{R}^{n_i \times p}$ and $Y^{(i)} \in \mathbb{R}^{n_i}$ represent the data for cluster $i$, where $m$ is the number of clusters.
+    \item \textbf{Asymptotic Normality}: As $m \to \infty$, the estimator $\hat{\beta}$ follows:
+    $$\hat{\beta} \xrightarrow{d} N\left(\beta, \left(\sum_{i=1}^m X^{(i)T} X^{(i)}\right)^{-1} \left(\sum_{i=1}^m X^{(i)T} \epsilon^{(i)} \epsilon^{(i)T} X^{(i)}\right) \left(\sum_{i=1}^m X^{(i)T} X^{(i)}\right)^{-1}\right)$$
+    \item \textbf{Clustered Standard Errors}: The middle term ("meat" of the sandwich) is estimated using the residuals from each cluster: $\sum_{i=1}^m X^{(i)T} \hat{\epsilon}^{(i)} \hat{\epsilon}^{(i)T} X^{(i)}$.
+\end{itemize}
+
+\subsubsection{GEE (Generalized Estimating Equations)}
+\begin{itemize}
+    \item \textbf{Purpose}: Extends the clustered inference framework to Generalized Linear Models (GLMs).
+    \item \textbf{General Score Equation}:
+    $$\sum_{i=1}^m \frac{\partial \mu(X^{(i)}, \beta)}{\partial \beta} V^{-1}(X^{(i)}, \beta) [Y^{(i)} - \mu(X^{(i)}, \beta)] = 0$$
+    \item \textbf{Working Covariance Matrix ($V$)}:
+    \begin{itemize}
+        \item This represents the assumed correlation structure within clusters.
+        \item \textbf{Key Property}: Asymptotic normality holds even if the "Working Covariance" is misspecified.
+        \item Typically, an "independence" working covariance is used, treating observations as independent for the point estimate but correcting standard errors using the sandwich form.
+    \end{itemize}
+    \item \textbf{Variance Form}: $\frac{1}{m} B^{-1} M B^{-1}$
+    \begin{itemize}
+        \item $M = \frac{1}{m} \sum_{i=1}^m U_i(\beta) U_i(\beta)^T$ (Outer product of cluster scores)
+        \item $B = \frac{1}{m} \sum_{i=1}^m \frac{\partial U_i(\beta)}{\partial \beta}$ (Derivative of the scores)
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Summary Hierarchy of Robust Inference}
+\begin{enumerate}
+    \item \textbf{OLS} $\to$ Robust Standard Errors (Sandwich)
+    \item \textbf{OLS + Clusters} $\to$ Clustered Standard Errors
+    \item \textbf{GLM + Clusters} $\to$ GEE (Generalized Estimating Equations)
+\end{enumerate}
+
+\subsubsection{Implementation}
+\begin{itemize}
+    \item In \textbf{R}, GEE can be implemented using the \texttt{gee} package.
+    \item Use \texttt{corstr = "independence"} to specify the working covariance as the standard GLM variance while still obtaining cluster-robust standard errors.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,54 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\title{Week 5 Notes: Stat 230A}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Lecture 1: The Frisch-Waugh-Lovell (FWL) Theorem}
+
+\subsection{Setup and Partitioning}
+\begin{itemize}
+    \item \textbf{Full Model:} $Y = X_1\hat{\beta}_1 + X_2\hat{\beta}_2 + \hat{\epsilon}$.
+    \item \textbf{Short Regression:} $Y = X_2\tilde{\beta}_2 + \tilde{\epsilon}$.
+\end{itemize}
+
+\subsection{The Frisch-Waugh-Lovell (FWL) Theorem}
+\begin{itemize}
+    \item \textbf{Theorem Formula:} $\hat{\beta}_2 = [X_2^T (I_n - H_1) X_2]^{-1} X_2^T (I_n - H_1) Y$.
+    \item \textbf{Interpretation:} $\hat{\beta}_2$ is the coefficient from regressing $\tilde{Y}$ on $\tilde{X}_2$.
+\end{itemize}
+
+\subsection{Standard Errors and Covariances}
+\begin{itemize}
+    \item \textbf{Homoscedastic Case:} $\hat{V}_2 = \frac{n-l}{n-p} \tilde{V}_2$.
+    \item \textbf{Robust Case:} $\hat{V}_2^{EHW} = \tilde{V}_2^{EHW}$.
+\end{itemize}
+
+\section{Lecture 2: FWL Applications, QR Decomposition, and Partial Correlation}
+
+\subsection{Applications of FWL and Orthogonality}
+\begin{itemize}
+    \item If $X_1$ and $X_2$ are orthogonal, $\hat{\beta}_2$ are identical to simple regression coefficients.
+\end{itemize}
+
+\subsection{Gram-Schmidt Process \& QR Decomposition}
+\begin{itemize}
+    \item \textbf{QR Decomposition}: $X = QR$, where $Q$ is orthonormal and $R$ is upper triangular.
+\end{itemize}
+
+\subsection{Computational Advantages}
+\begin{itemize}
+    \item \textbf{Coefficient Calculation}: $\hat{\beta} = R^{-1} Q^T Y$.
+\end{itemize}
+
+\subsection{Partial Correlation}
+\begin{itemize}
+    \item \textbf{Definition}: $\hat{\rho}_{yx|w} = \text{corr}(\hat{\epsilon}_x, \hat{\epsilon}_y)$.
+    \item \textbf{Key Formula}: $\hat{\rho}_{xy|w} = \frac{\hat{\rho}_{xy} - \hat{\rho}_{yw} \hat{\rho}_{xw}}{\sqrt{1 - \hat{\rho}_{yw}^2} \sqrt{1 - \hat{\rho}_{xw}^2}}$.
+\end{itemize}
+
+\end{document}

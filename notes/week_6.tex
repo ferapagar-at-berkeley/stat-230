@@ -1,0 +1,64 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\title{Week 6 Notes: Stat 230A}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Lecture 1: Simpson's Paradox, FWL, and F-Statistics}
+
+\subsection{Simpson's Paradox \& Partial Correlation}
+\begin{itemize}
+    \item \textbf{Partial Correlation Formula}: $\hat{\rho}_{XY|W} = \frac{\hat{\rho}_{XY} - \hat{\rho}_{YW}\hat{\rho}_{XW}}{\sqrt{1-\hat{\rho}_{YW}^2}\sqrt{1-\hat{\rho}_{XW}^2}}$.
+\end{itemize}
+
+\subsection{Frisch-Waugh-Lovell (FWL) Theorem}
+\begin{itemize}
+    \item \textbf{Theorem Steps}: Project $X_1$ out of $Y$, Project $X_1$ out of $X_2$, Regress $\tilde{Y}$ on $\tilde{X}_2$.
+\end{itemize}
+
+\subsection{F-Statistics}
+\begin{itemize}
+    \item \textbf{RSS Comparison Interpretation}: $F = \frac{(RSS_{red} - RSS_{full}) / l}{RSS_{full} / (n-p)}$.
+\end{itemize}
+
+\section{Lecture 2: ANOVA and Omitted Variable Bias}
+
+\subsection{ANOVA Test for $\vec{\beta}_2 = \vec{0}$}
+\begin{itemize}
+    \item \textbf{Test Statistic ($F_{ANOVA}$)}: $F_{ANOVA} = \frac{(RSS_{red} - RSS_{full}) / l}{\hat{\sigma}^2}$.
+    \item \textbf{Equivalence}: $F_{ANOVA} = F_{Wald}$.
+\end{itemize}
+
+\subsection{Omitted Variable Bias (Cochran's Formula)}
+\begin{itemize}
+    \item \textbf{Cochran's Formula}: $\tilde{\beta}_2 = \hat{\beta}_2 + \hat{\delta} \hat{\beta}_1$.
+    \item \textbf{Conditions for Zero Bias}: Orthogonality ($\hat{\delta} = 0$) or Irrelevance ($\hat{\beta}_1 = 0$).
+\end{itemize}
+
+\section{Lecture 3: Proof of Cochran's Theorem and $R^2$}
+
+\subsection{Multiple Correlation Coefficient ($R^2$)}
+\begin{itemize}
+    \item \textbf{Definition}: $R^2 = \frac{SSR}{SST} = 1 - \frac{SSE}{SST}$.
+\end{itemize}
+
+\subsection{Partial $R^2$}
+\begin{itemize}
+    \item \textbf{Formula}: $R_{Y, X_1 | X_2}^2 = 1 - \frac{ErrSS(\text{full model})}{ErrSS(\text{reduced model})}$.
+\end{itemize}
+
+\subsection{Relationship with the F-statistic}
+\begin{itemize}
+    \item \textbf{Theorem}: $F = \frac{n-p}{p-1} \cdot \frac{R^2}{1 - R^2}$.
+\end{itemize}
+
+\subsection{Adjusted $R^2$ ($R_{adj}^2$)}
+\begin{itemize}
+    \item \textbf{Formula}: $R_{adj}^2 = 1 - (1 - R^2) \frac{n-1}{n-p} = 1 - \frac{\hat{\sigma}_{\text{full}}^2}{\hat{\sigma}_{\text{null}}^2}$.
+\end{itemize}
+
+\end{document}

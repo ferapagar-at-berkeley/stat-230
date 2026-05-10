@@ -1,0 +1,43 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\title{Week 12 Notes: Stat 230A}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Lecture 1: WLS, Survey Sampling, and Logistic Regression}
+
+\subsection{WLS with Aggregated Data}
+\begin{itemize}
+    \item \textbf{Weights}: $w_i = n_i$, where $\Sigma = \text{diag}(1/n_i)$.
+\end{itemize}
+
+\subsection{Logistic Regression}
+\begin{itemize}
+    \item \textbf{Logit Link}: $\log\left(\frac{p_i}{1-p_i}\right) = x_i^T \beta$.
+\end{itemize}
+
+\section{Lecture 2: Modeling Binary Outcomes}
+
+\subsection{Fitting the Model and Inference}
+\begin{itemize}
+    \item \textbf{Log-Likelihood}: $\ell(\beta) = \sum_{i=1}^n [y_i \log(\pi_i) + (1-y_i) \log(1 - \pi_i)]$.
+    \item \textbf{Fisher Information}: $I(\beta) = X^T W X$.
+\end{itemize}
+
+\section{Lecture 3: Iterative Estimation and Multinomial Logistic Regression}
+
+\subsection{Iterative Estimation (IRLS)}
+\begin{itemize}
+    \item \textbf{IRLS Update}: $\hat{\beta}_{new} = \hat{\beta}_{old} + (X^T \hat{W}_{old} X)^{-1} X^T (Y - \hat{\vec{\pi}}_{old})$.
+\end{itemize}
+
+\subsection{Multinomial Logistic Regression}
+\begin{itemize}
+    \item \textbf{Model}: $P(y_i = k | x_i) = \pi_{ki} = \frac{\exp(x_i^T \beta_k)}{\sum_{j=1}^K \exp(x_i^T \beta_j)}$.
+\end{itemize}
+
+\end{document}

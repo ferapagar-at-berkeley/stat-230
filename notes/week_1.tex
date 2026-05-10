@@ -1,0 +1,111 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\title{Week 1 Notes: Stat 230A}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Lecture 1: Introduction to Data Structure and Linear Regression}
+
+\subsection{Data Structure and Notation}
+The fundamental components of a statistical dataset:
+\begin{itemize}
+    \item \textbf{Response Vector ($Y$):} $Y \in \mathbb{R}^n$. The outcome or dependent variable.
+    \item \textbf{Covariates Matrix ($X$):} $X \in \mathbb{R}^{n \times p}$, where $n$ is observations and $p$ is features. Also called predictors.
+    \item \textbf{Index ($i$):} Represents individual observations from $1$ to $n$.
+\end{itemize}
+
+\subsection{The Linear Regression Model}
+Linear regression approximates the relationship between $X$ and $Y$:
+\begin{itemize}
+    \item \textbf{Matrix Form:} $Y \approx X\beta$, where $\beta \in \mathbb{R}^p$ are the coefficients.
+    \item \textbf{Individual Observation Form:} $Y_i \approx \beta_1 x_{i1} + \beta_2 x_{i2} + \dots + \beta_p x_{ip}$ for all $i$.
+    \item \textbf{Simple Regression:} $Y_i \approx \alpha + \beta x_i$. In matrix notation, this includes an intercept term by adding a column of ones to $X$.
+\end{itemize}
+
+\subsection{Purposes of Regression}
+\begin{enumerate}
+    \item \textbf{Description/Explanation:} To understand the relationship between variables.
+    \item \textbf{Prediction/Measurement:} To predict a difficult-to-measure outcome.
+    \item \textbf{Causal Inference:} To measure the impact of intervening or changing $X_i$ on $Y$.
+\end{enumerate}
+
+\subsection{Rationale for Linear Regression}
+\begin{itemize}
+    \item Computationally efficient and conceptually simple.
+    \item Basis for advanced statistical and machine learning methods.
+    \item Direct link between statistical models and linear algebra.
+\end{itemize}
+
+\subsection{Historical Example: Francis Galton}
+\begin{itemize}
+    \item Child height ($Y$) vs. weighted average of parent height ($X$).
+    \item $Y_i \approx \alpha + \beta X_i$.
+    \item Demonstrates linear relationship and "regression toward the mean".
+\end{itemize}
+
+\section{Lecture 2: Linear Algebra Review}
+
+\subsection{Vectors and Matrices}
+\begin{itemize}
+    \item \textbf{Vectors:} $\vec{v} \in \mathbb{R}^n$ are treated as column vectors.
+    \item \textbf{Matrices:} $A \in \mathbb{R}^{n \times m}$ with elements $A_{ij}$. Can be viewed as a collection of row vectors or column vectors.
+\end{itemize}
+
+\subsection{Column Space ($C(A)$)}
+\begin{itemize}
+    \item Set of all linear combinations of the columns of $A$: $C(A) = \{ \sum_{j=1}^m \alpha_j \vec{A}_j : \alpha_j \in \mathbb{R} \}$.
+    \item $\vec{v} \in C(A)$ iff there exists $\vec{b}$ such that $A\vec{b} = \vec{v}$.
+\end{itemize}
+
+\subsection{Orthogonality and Orthonormality}
+\begin{itemize}
+    \item \textbf{Orthogonal Vectors:} $\vec{v}_1 \perp \vec{v}_2 \iff \vec{v}_1^T \vec{v}_2 = 0$.
+    \item \textbf{Orthonormal Set:} $\{\vec{v}_i\}$ is orthonormal if $\vec{v}_i^T \vec{v}_j = \delta_{ij}$.
+    \item \textbf{Orthogonal Matrix:} Square matrix $A$ is orthogonal if $A^T A = I$.
+\end{itemize}
+
+\subsection{Rank}
+\begin{itemize}
+    \item $\text{rank}(A)$ is the maximum number of orthonormal vectors from $C(A)$.
+\end{itemize}
+
+\subsection{Eigendecomposition (Spectral Theorem)}
+\begin{itemize}
+    \item For symmetric $A = A^T$, $A = P \Lambda P^T$, where $P$ is orthogonal (eigenvectors) and $\Lambda$ is diagonal (eigenvalues).
+    \item \textbf{Properties:}
+    \begin{itemize}
+        \item $A^k = P \Lambda^k P^T$
+        \item $A^{-1} = P \Lambda^{-1} P^T$ (if all $\lambda_i \neq 0$)
+        \item $A^{1/2} = P \Lambda^{1/2} P^T$ (if all $\lambda_i \geq 0$)
+        \item $\text{rank}(A) = \text{number of non-zero eigenvalues}$.
+        \item $\det(A) = \prod_{i=1}^n \lambda_i$.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Quadratic Forms}
+\begin{itemize}
+    \item $\vec{x}^T A \vec{x} = \sum_{i,j} a_{ij} x_i x_j$. Matrices are generally assumed symmetric.
+\end{itemize}
+
+\subsection{Positive Semidefinite (PSD) and Positive Definite (PD)}
+\begin{itemize}
+    \item \textbf{PSD ($A \succeq 0$):} $\vec{x}^T A \vec{x} \geq 0 \iff$ all eigenvalues $\lambda_i \geq 0$.
+    \item \textbf{PD ($A \succ 0$):} $\vec{x}^T A \vec{x} > 0$ for $\vec{x} \neq 0 \iff$ all eigenvalues $\lambda_i > 0$.
+\end{itemize}
+
+\subsection{Trace}
+\begin{itemize}
+    \item $\text{Trace}(A) = \sum_{i=1}^n a_{ii}$.
+    \item \textbf{Properties:}
+    \begin{itemize}
+        \item Linearity: $\text{Tr}(A+B) = \text{Tr}(A) + \text{Tr}(B)$.
+        \item Cyclic: $\text{Tr}(AB) = \text{Tr}(BA)$.
+        \item Spectral: $\text{Tr}(A) = \sum_{i=1}^n \lambda_i$.
+    \end{itemize}
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\title{Week 8 Notes: Stat 230A}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Lecture 1: Population Least Squares (Pop. LS)}
+
+\subsection{Optimal Approximation}
+\begin{itemize}
+    \item \textbf{Objective:} $\min_{m(x)} E[(Y - m(x))^2]$.
+    \item \textbf{Solution:} $m(x) = E(Y|x)$.
+\end{itemize}
+
+\subsection{Linear Approximation in the Population}
+\begin{itemize}
+    \item \textbf{Population Optimization:} $\beta = \arg\min_{b \in \mathbb{R}^p} E[(Y - x^T b)^2]$.
+    \item \textbf{Closed-form solution:} $\beta = (E[x x^T])^{-1} E[Yx]$.
+\end{itemize}
+
+\subsection{Sample Estimation}
+\begin{itemize}
+    \item \textbf{Estimator:} $\hat{\beta} = (X^T X)^{-1} X^T Y$.
+\end{itemize}
+
+\subsection{Asymptotic Properties and Inference}
+\begin{itemize}
+    \item \textbf{Distribution (CLT):} $\sqrt{n}(\hat{\beta} - \beta) \xrightarrow{d} N(0, B^{-1} M B^{-1})$.
+    \item \textbf{Sandwich Formula:} $\widehat{Var}(\hat{\beta}) = \frac{1}{n} \hat{B}^{-1} \hat{M} \hat{B}^{-1}$.
+\end{itemize}
+
+\end{document}

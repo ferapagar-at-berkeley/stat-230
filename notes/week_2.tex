@@ -1,0 +1,102 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\title{Week 2 Notes: Stat 230A}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Lecture 1: Advanced Linear Algebra, Calculus, and Probability}
+
+\subsection{Linear Algebra: Projection Matrices}
+\begin{itemize}
+    \item \textbf{Definition}: A matrix $H \in \mathbb{R}^{n \times n}$ is a projection matrix if $H^T = H$ and $H^2 = H$.
+    \item \textbf{Key Theorem}: If $H$ is a projection matrix, its eigenvalues are $0$ or $1$.
+    \item \textbf{Trace and Rank}: $tr(H) = rank(H)$.
+    \item \textbf{Geometric Interpretation}: $H$ projects vectors into its column space $C(H)$.
+\end{itemize}
+
+\subsection{Vector Calculus}
+\begin{itemize}
+    \item \textbf{Gradient}: $\nabla_{\vec{x}} f(\vec{x}) = \frac{\partial f(\vec{x})}{\partial \vec{x}} \in \mathbb{R}^n$.
+    \item \textbf{Linear Function}: If $f(\vec{x}) = \vec{a}^T \vec{x}$, then $\frac{\partial f}{\partial \vec{x}} = \vec{a}$.
+    \item \textbf{Quadratic Form}: If $f(\vec{x}) = \vec{x}^T A \vec{x}$ and $A$ is symmetric, then $\frac{\partial f}{\partial \vec{x}} = 2 A \vec{x}$.
+    \item \textbf{Jacobian}: $\frac{\partial f}{\partial \vec{x}} \in \mathbb{R}^{d \times n}$.
+    \item \textbf{Linear Transformation}: If $f(\vec{x}) = B \vec{x}$, then $\frac{\partial f}{\partial \vec{x}} = B$.
+\end{itemize}
+
+\subsection{Vector Probability}
+\begin{itemize}
+    \item \textbf{Random Vector}: $\vec{V} = (V_1, \dots, V_p)^T$.
+    \item \textbf{Expectation}: $E[\vec{V}] \in \mathbb{R}^p$.
+    \item \textbf{Covariance Matrix}: $Cov(\vec{V}) = E[(\vec{V} - E[\vec{V}])(\vec{V} - E[\vec{V}])^T] \in \mathbb{R}^{p \times p}$.
+    \item \textbf{Linear Transformation Properties}:
+    \begin{itemize}
+        \item $E[A\vec{V} + \vec{c}] = A E[\vec{V}] + \vec{c}$
+        \item $Cov(A\vec{V} + \vec{c}) = A Cov(\vec{V}) A^T$
+        \item $Cov(A\vec{V} + \vec{c}, B\vec{U} + \vec{d}) = A Cov(\vec{V}, \vec{U}) B^T$
+    \end{itemize}
+\end{itemize}
+
+\subsection{Multivariate Normal (MVN) Distribution}
+\begin{itemize}
+    \item \textbf{Standard MVN}: $\vec{Z} \sim N_n(\vec{0}, I_n)$, where $Z_i \overset{iid}{\sim} N(0, 1)$.
+\end{itemize}
+
+\section{Lecture 2: General MVN, Quadratic Forms, and Intro to Regression}
+
+\subsection{General Multivariate Normal (MVN) Distribution}
+\begin{itemize}
+    \item \textbf{Definition}: $Y \sim N_p(\mu, \Sigma)$ if $Y = \mu + AZ$, where $AA^T = \Sigma$.
+    \item \textbf{Linear Transformations}: If $Y \sim N_n(\mu, \Sigma)$, then $BY + c \sim N_p(B\mu + c, B\Sigma B^T)$.
+    \item \textbf{Independence}: $\Sigma_{12} = 0 \iff Y_1 \perp Y_2$.
+\end{itemize}
+
+\subsection{Quadratic Forms of Random Vectors}
+\begin{itemize}
+    \item \textbf{Expectation Theorem}: $E[Y^T A Y] = \text{tr}(A\Sigma) + \mu^T A \mu$.
+\end{itemize}
+
+\subsection{Chi-squared Distribution and Quadratic Forms}
+\begin{itemize}
+    \item \textbf{Standardized MVN}: $(Y-\mu)^T \Sigma^{-1} (Y-\mu) \sim \chi^2_n$.
+    \item \textbf{Projection Matrices}: If $Y \sim N_n(0, I_n)$ and $H$ is a projection matrix of rank $k$, then $Y^T H Y \sim \chi^2_k$.
+\end{itemize}
+
+\subsection{Introduction to Simple Linear Regression}
+\begin{itemize}
+    \item \textbf{Least Squares Criterion}: Find $(\hat{\alpha}, \hat{\beta}) = \text{argmin}_{a, b} \sum_{i=1}^n (Y_i - a - b x_i)^2$.
+\end{itemize}
+
+\section{Lecture 3: Least Squares Regression Derivation and Geometry}
+
+\subsection{Simple Linear Regression}
+\begin{itemize}
+    \item \textbf{Normal Equations}:
+    \begin{enumerate}
+        \item $\bar{y} - a - b\bar{x} = 0$
+        \item $\overline{xy} - a\bar{x} - b\overline{x^2} = 0$
+    \end{enumerate}
+    \item \textbf{Solutions}:
+    \begin{itemize}
+        \item $\hat{\beta} = \frac{\overline{xy} - \bar{x}\bar{y}}{\overline{x^2} - (\bar{x})^2}$
+        \item $\hat{\alpha} = \bar{y} - \hat{\beta}\bar{x}$
+    \end{itemize}
+\end{itemize}
+
+\subsection{Multiple Regression (Matrix Notation)}
+\begin{itemize}
+    \item \textbf{Objective}: Minimize $||y - Xb||^2$.
+    \item \textbf{Normal Equations}: $X^T X \hat{\beta} = X^T Y$.
+    \item \textbf{Closed-form Solution}: $\hat{\beta} = (X^T X)^{-1} X^T Y$.
+\end{itemize}
+
+\subsection{Geometric Intuition}
+\begin{itemize}
+    \item \textbf{Projection}: $X\hat{\beta}$ is the orthogonal projection of $\vec{Y}$ onto $C(X)$.
+    \item \textbf{Orthogonality Condition}: $X^T(Y - X\hat{\beta}) = 0 \implies X^T X \hat{\beta} = X^T Y$.
+\end{itemize}
+
+\end{document}
